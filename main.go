@@ -8,8 +8,8 @@ import (
 )
 
 var cafeList = map[string][]string{
-	"moscow": []string{"Мир кофе", "Сладкоежка", "Кофе и завтраки", "Сытый студент", "Ложка и вилка"},
-	"tula":   []string{"Пир и мир", "Красиво есть не запретишь", "Поздний завтрак"},
+	"moscow": {"Мир кофе", "Сладкоежка", "Кофе и завтраки", "Сытый студент", "Ложка и вилка"},
+	"tula":   {"Пир и мир", "Красиво есть не запретишь", "Поздний завтрак"},
 }
 
 func mainHandle(w http.ResponseWriter, req *http.Request) {
@@ -22,6 +22,11 @@ func mainHandle(w http.ResponseWriter, req *http.Request) {
 		count, err = strconv.Atoi(countStr)
 		if err != nil {
 			http.Error(w, "incorrect count", http.StatusBadRequest)
+			return
+		}
+		// если count < 0, то возвращается ошибка "count cannot be negative"
+		if count < 0 {
+			http.Error(w, "count cannot be negative", http.StatusBadRequest)
 			return
 		}
 	}
